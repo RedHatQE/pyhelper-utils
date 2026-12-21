@@ -44,7 +44,7 @@ def function_runner_with_pdb(func: Callable, dry_run: bool = False, *args: Any, 
 
     try:
         return func(*args, **kwargs)
-    except Exception as ex:  # noqa: BLE001
+    except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
         if "--pdb" in sys.argv:
             _, _, tb = sys.exc_info()
             if not dry_run:
