@@ -70,7 +70,7 @@ def ignore_exceptions(
         def inner(*args: Any, **kwargs: Any) -> Any:
             try:
                 return func(*args, **kwargs)
-            except Exception as ex:  # noqa: BLE001
+            except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
                 for idx in range(retry):
                     try:
                         sleep(retry_interval)
